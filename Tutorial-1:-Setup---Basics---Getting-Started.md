@@ -2,24 +2,19 @@
 
 Torch7 provides a Matlab-like environment for state-of-the-art machine learning algorithms. It is easy to use and provides a very efficient implementation, thanks to an easy and fast scripting language, [LuaJIT](http://luajit.org) and an underlying C/OpenMP/CUDA implementation.
 
-At this time, Torch7 is maintained by [Ronan Collobert](http://ronan.collobert.com), [Clement Farabet](http://www.clement.farabet.net) and [Koray Kavukcuoglu](http://koray.kavukcuoglu.org).
-
 ##Getting the Code for this Tutorial
 
 The complete code for this series of tutorials is available on GitHub, here.
 
 To get it on your machine, if you have git installed on your system, type the following line in your shell:
 
-`$ git clone git://github.com/clementfarabet/torch-tutorials.git`
+`$ git clone git://github.com/torch/tutorials.git`
 
 If you don't have git simply click the "ZIP" button on the GitHub page.
 
 ##Installing Torch
 
-For these tutorials, we assume that Torch is already installed, as well as extra packages (image, nnx, unsup). To install Torch on your machine, follow the instructions available [here](http://www.torch.ch), or simply run these two commands:
-
-    curl -sk https://raw.github.com/torch/ezinstall/master/install-deps | bash
-    curl -sk https://raw.github.com/torch/ezinstall/master/install-luajit+torch | bash
+For these tutorials, we assume that Torch is already installed, as well as extra packages (image, nnx, unsup). To install Torch on your machine, follow the instructions available [here](http://www.torch.ch).
 
 ##Running Code
 
@@ -51,22 +46,23 @@ By default, the interpreter just preloads *torch*. Extra packages, such as image
     > require 'image'
 
 ##Rendering / Displaying
-The [gfx.js](https://github.com/clementfarabet/gfx.js) package allows easy rendering of images, using a standard web browser as a graphics client.
+The [display](https://github.com/szym/display) package allows easy rendering of images, using a standard web browser as a graphics client.
 Starting a session like this will start a graphics server in the background, and let you visualize your plots / images in your browser, at `localhost:8000`:
 
-    th -lgfx.go
+    th -ldisplay.start
 
     > i = image.lena()
-    > gfx.image(i)
+    > display = require 'display'
+    > display.image(i)
 
 In these tutorials, we'll be interested in visualizing internal states, and convolution filters:
 
     > n = nn.SpatialConvolution(1,64,16,16)
-    > gfx.image(n.weight, {zoom=2, legend=''})
+    > display.image(n.weight, {zoom=2, legend=''})
 
     > n = nn.SpatialConvolution(1,16,12,12)
     > res = n:forward(image.rgb2y(image.lena()))
-    > gfx.image(res, {zoom=0.25, legend='states'})
+    > display.image(res, {zoom=0.25, legend='states'})
 
 Last, but not least, you can of course save code in a file, which should use the .lua extension, and execute it either from your shell prompt, or from the LuaJIT interpreter. All the code in this file has been written to a file called getstarted.lua. You can run it like this:
     
