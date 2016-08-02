@@ -58,11 +58,11 @@ Starting a session like this will start a graphics server in the background, and
 In these tutorials, we'll be interested in visualizing internal states, and convolution filters:
 
     > n = nn.SpatialConvolution(1,64,16,16)
-    > display.image(n.weight, {zoom=2, legend=''})
+    > display.image(n.weight)
 
     > n = nn.SpatialConvolution(1,16,12,12)
     > res = n:forward(image.rgb2y(image.lena()))
-    > display.image(res, {zoom=0.25, legend='states'})
+    > display.image(res)
 
 Last, but not least, you can of course save code in a file, which should use the .lua extension, and execute it either from your shell prompt, or from the LuaJIT interpreter. All the code in this file has been written to a file called getstarted.lua. You can run it like this:
     
