@@ -1,8 +1,8 @@
-#Getting Started with Torch
+# Getting Started with Torch
 
 Torch7 provides a Matlab-like environment for state-of-the-art machine learning algorithms. It is easy to use and provides a very efficient implementation, thanks to an easy and fast scripting language, [LuaJIT](http://luajit.org) and an underlying C/OpenMP/CUDA implementation.
 
-##Getting the Code for this Tutorial
+## Getting the Code for this Tutorial
 
 The complete code for this series of tutorials is available on GitHub, here.
 
@@ -12,11 +12,11 @@ To get it on your machine, if you have git installed on your system, type the fo
 
 If you don't have git simply click the "ZIP" button on the GitHub page.
 
-##Installing Torch
+## Installing Torch
 
 For these tutorials, we assume that Torch is already installed, as well as extra packages (image, nnx, unsup). To install Torch on your machine, follow the instructions available [here](http://www.torch.ch).
 
-##Running Code
+## Running Code
 
 Torch7 relies on the LuaJIT interpreter, so the easiest way to get started is to start an interpreter, and start typing commands:
 
@@ -45,7 +45,7 @@ By default, the interpreter just preloads *torch*. Extra packages, such as image
     > require 'nn'
     > require 'image'
 
-##Rendering / Displaying
+## Rendering / Displaying
 The [display](https://github.com/szym/display) package allows easy rendering of images, using a standard web browser as a graphics client.
 Starting a session like this will start a graphics server in the background, and let you visualize your plots / images in your browser, at `localhost:8000`:
 
@@ -72,7 +72,7 @@ or from the Torch interpreter:
 
     > dofile 'getstarted.lua'
 
-##Getting help
+## Getting help
 
 Torch's documentation is work in progress, but you can already get help for most function provided in the official packages (*torch, nn, gnuplot, image*).
 
@@ -97,14 +97,14 @@ This will give you a list of all functions provided in the _torch_ package. You 
     distribution with mean zero and variance one.
     +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-##Going Further
+## Going Further
 Now that you have all the basic pieces, I invite you to take a look at Lua, LuaJIT and Torch's documentation.
 
 The Torch core is a general numeric library, and although most early packages were built around neural network training, lots of 3rd packages have developed that provide code for all sorts of things, including image processing, video processing, graphical models (CRFs, ...), parallel computing, camera interfaces, ...
 
 A complete list of packages we support can be found [here](https://htmlpreview.github.io/?https://github.com/torch/rocks/blob/master/index.html). The Torch ecosystem relies on [Luarocks](https://luarocks.org/) for package distribution. Each package is distributed via a Git repository. Main packages are hosted on the [main Torch portal](https://github.com/torch).
 
-##(Easy) Exercise
+## (Easy) Exercise
 In any machine learning task, data plays a central role. The most basic thing to do when getting new data is to ensure that it is properly normalized. This is valid for any ML problem. You will find the MNIST dataset already stored into the Torch file format [here](http://torch7.s3-website-us-east-1.amazonaws.com/data/mnist.t7.tgz). You can download it like this:
 
     $ wget http://torch7.s3-website-us-east-1.amazonaws.com/data/mnist.t7.tgz
